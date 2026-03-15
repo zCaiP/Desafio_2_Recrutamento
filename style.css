@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap');
+
+:root {
+    --verde-primario: hsl(85, 30%, 40%);
+    --verde-escuro: hsl(120, 15%, 15%);
+    --erro: hsl(0, 93%, 68%);
+    --bg-gradient: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(60, 10%, 96%));
+    --btn-gradient: linear-gradient(135deg, hsl(85, 30%, 50%), hsl(120, 20%, 25%));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 16px;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content {
+    padding: 30px;
+    text-align: center;
+}
+
+.logo {
+    width: 300px;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    color: var(--verde-escuro);
+    font-weight: 600;
+}
+
+h1 span {
+    color: var(--verde-primario);
+    font-weight: 300;
+    display: block;
+}
+
+p {
+    color: var(--verde-primario);
+    margin: 20px 0;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+input {
+    width: 100%;
+    padding: 15px 25px;
+    padding-right: 120px;
+    border: 1px solid var(--verde-primario);
+    border-radius: 30px;
+    background: transparent;
+}
+
+input::placeholder {
+    color: var(--verde-primario);
+    opacity: 0.5;
+}
+
+button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 70px;
+    background: var(--btn-gradient);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.error-icon {
+    position: absolute;
+    right: 85px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+}
+
+.error-message {
+    color: var(--erro);
+    font-size: 0.8rem;
+    text-align: left;
+    margin: 10px 0 0 25px;
+    display: none;
+}
+
+.invalid input {
+    border-color: var(--erro);
+}
+
+.invalid .error-icon, 
+.invalid .error-message {
+    display: block;
+}
+
+@media (min-width: 1024px) {
+    .container {
+        flex-direction: row;
+    }
+
+    .content {
+        flex: 1.2;
+        padding: 80px 12%;
+        text-align: left;
+    }
+
+    .logo { width: 160px; }
+
+    h1 { font-size: 4.5rem; letter-spacing: 15px; }
+
+    .hero-image {
+        flex: 0.8;
+        background: url('assets/alistamento.jpg') no-repeat center/cover;
+    }
+}
+
+@media (max-width: 1023px) {
+    .hero-image {
+        order: -1;
+        height: 500px;
+        background: url('assets/alistamento.jpg') no-repeat center/cover;
+    }
+}
